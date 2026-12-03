@@ -10,7 +10,9 @@ The line (106 characters, one sentence):
 
 > Sorry I'm late — I got stuck behind a funeral procession for a traffic cone, and it felt rude to overtake.
 
-`main.py` validates the output gate first (UTF-8, 1–199 characters, not only white space, a single line, no control characters, no leading or trailing white space), writes `entry.txt`, then reads it back and verifies the bytes. Deterministic: Python standard library only, no network, no randomness, no clock.
+`main.py` validates the output gate first (UTF-8, 1–199 characters, not only white space, a single line, no control characters, no leading or trailing white space, no U+2028/U+2029, no U+0085, no zero-width characters), writes `entry.txt`, then reads it back and verifies the bytes. Deterministic: Python standard library only, no network, no randomness, no clock.
+
+Hardening (4 Dec 2026): the gate also rejects U+0085 (NEL — a line break the `\n`/`\r` check misses) and zero-width characters (U+200B/U+200C/U+200D/U+FEFF) — invisible content the judge and reader cannot see. The entry line itself is unchanged by this edit.
 
 ## Run it
 
